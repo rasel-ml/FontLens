@@ -25,8 +25,8 @@
         android:textColor="?attr/accentColor"
         android:textSize="11sp"
         android:letterSpacing="0.06"
-        android:maxLines="1"
-        android:ellipsize="middle" />
+        android:singleLine="true"
+        android:ellipsize="end" />
 
     <View
         android:layout_width="0dp"

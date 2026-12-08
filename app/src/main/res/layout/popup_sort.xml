@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_popup"
+    android:paddingTop="12dp"
+    android:paddingBottom="8dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/sort_by"
+        android:textColor="?attr/accentColor"
+        android:textSize="12sp"
+        android:letterSpacing="0.12"
+        android:paddingStart="8dp"
+        android:paddingBottom="2dp" />
+
+    <RadioGroup
+        android:id="@+id/rg_sort_field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RadioButton android:id="@+id/rb_field_name"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp"
+            android:text="@string/sort_field_name"
+            android:textColor="?attr/textPrimary" android:textSize="14sp"
+            android:buttonTint="?attr/accentColor" android:paddingStart="8dp" />
+        <RadioButton android:id="@+id/rb_field_date"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp"
+            android:text="@string/sort_field_date"
+            android:textColor="?attr/textPrimary" android:textSize="14sp"
+            android:buttonTint="?attr/accentColor" android:paddingStart="8dp" />
+        <RadioButton android:id="@+id/rb_field_folder"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp"
+            android:text="@string/sort_field_folder"
+            android:textColor="?attr/textPrimary" android:textSize="14sp"
+            android:buttonTint="?attr/accentColor" android:paddingStart="8dp" />
+    </RadioGroup>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"
+        android:background="?attr/dividerColor" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/sort_order"
+        android:textColor="?attr/accentColor"
+        android:textSize="12sp"
+        android:letterSpacing="0.12"
+        android:paddingStart="8dp"
+        android:paddingBottom="2dp" />
+
+    <RadioGroup
+        android:id="@+id/rg_sort_order"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RadioButton android:id="@+id/rb_order_asc"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp"
+            android:text="@string/sort_ascending"
+            android:textColor="?attr/textPrimary" android:textSize="14sp"
+            android:buttonTint="?attr/accentColor" android:paddingStart="8dp" />
+        <RadioButton android:id="@+id/rb_order_desc"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp"
+            android:text="@string/sort_descending"
+            android:textColor="?attr/textPrimary" android:textSize="14sp"
+            android:buttonTint="?attr/accentColor" android:paddingStart="8dp" />
+    </RadioGroup>
+
+</LinearLayout>

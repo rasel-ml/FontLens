@@ -14,7 +14,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:navigationIcon="@drawable/ic_back"
+        app:navigationIcon="@drawable/ic_back_nav"
         app:navigationIconTint="?attr/textSecondary"
         app:title="@string/edit_metadata"
         app:titleTextColor="?attr/textPrimary">

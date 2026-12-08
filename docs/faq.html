@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FontLens FAQ</title>
+<meta name="description" content="Answers to common questions about FontLens.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="28" height="28">FontLens</a>
+<nav><a href="index.html">Home</a><a href="tutorial.html">Tutorial</a><a href="faq.html" aria-current=page>FAQ</a><a data-gh="" href="https://github.com">GitHub</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>FAQ</h1>
+
+<details><summary>Does FontLens need internet or special permissions?</summary>
+<p>No. It is fully offline and asks for no special permissions. On Android 8–9 only, saving a captured image asks for storage access.</p></details>
+
+<details><summary>Which Android versions are supported?</summary>
+<p>Android 8.0 (API 26) and newer. I can only test on Android 13 and 14, so reports from other versions are very welcome.</p></details>
+
+<details><summary>Which font formats work?</summary>
+<p><code>.ttf</code>, <code>.otf</code> and <code>.ttc</code>. WOFF and WOFF2 are not supported by Android's font engine and are ignored.</p></details>
+
+<details><summary>I added new fonts to a folder but they don't show up.</summary>
+<p>FontLens doesn't watch folders live. Restart the app, or use the refresh button next to the folder in the folders menu (☰).</p></details>
+
+<details><summary>What happens if I rename or move a font in another app?</summary>
+<p>FontLens can't see the change. On the next scan the old entry disappears and the renamed file is added as a new font, so it loses its favorite and per-font settings. Rename inside FontLens (Metadata screen) to keep them.</p></details>
+
+<details><summary>How are duplicates detected?</summary>
+<p>Two ways. <em>Identical</em> means the file contents match exactly. <em>Same font</em> means family, style, version and glyph count match but the files differ (for example a TTF and an OTF of the same font). Use <code>:dup:</code> or <code>:dup:exact</code> in the search box.</p></details>
+
+<details><summary>Why can't I edit the metadata of a font I opened from another app?</summary>
+<p>Most file managers give FontLens read-only access. Editing is offered only when the app really has write access to the file. Fonts in your library can always be edited. For fonts opened from outside, the file name can't be changed.</p></details>
+
+<details><summary>Is editing metadata safe?</summary>
+<p>FontLens rewrites the name table, checks that the result is a valid font, writes it, reads it back and compares. If anything fails, it restores the original. It also keeps a few backups in its private storage. Still, keep copies of important fonts.</p></details>
+
+<details><summary>What does the language coverage threshold mean?</summary>
+<p>It is the percentage of a script's characters a font must contain to be listed as supporting that script. The default is 60%. Lower it to see more (looser) matches, raise it to be stricter. After changing it, re-analyse your fonts from Settings.</p></details>
+
+<details><summary>Why does the glyph map hide some glyphs?</summary>
+<p>By default it hides empty glyphs (no outline) and whitespace glyphs, so you see only characters that draw something. You can turn either on in Settings. Font Info shows how many of each the font has.</p></details>
+
+<details><summary>How do I move my settings to a new phone?</summary>
+<p>Use Settings &rarr; Backup &amp; Restore. Backup saves settings and favorites to an XML file. On the new phone, add your font folders first, then restore. Favorites are restored only for fonts that exist in the library.</p></details>
+
+<details><summary>Where is my data stored?</summary>
+<p>Only on your device, in the app's private storage. FontLens has no accounts, no analytics and no network access.</p></details>
+
+<details><summary>I found a bug or want a feature.</summary>
+<p>Please <a data-gh="/issues" href="https://github.com">open an issue</a> and include your Android version and phone model. See the <a data-gh="/blob/main/CONTRIBUTING.md" href="https://github.com">contribution guide</a> for other ways to help.</p></details>
+
+<details><summary>Can I use or modify FontLens freely?</summary>
+<p>Yes. It is free software under the GNU GPL. You can use, share and modify it under that license.</p></details>
+</div></main>
+<footer><div class="wrap">FontLens is free software under the <a data-gh="/blob/main/LICENSE" href="https://github.com">GPL</a>. Copyright &copy; 2026 Md. Rasel Molla.</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

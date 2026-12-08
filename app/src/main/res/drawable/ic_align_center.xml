@@ -2,5 +2,5 @@
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
     <path android:fillColor="@android:color/white"
-        android:pathData="M7,15v2h10v-2H7zM3,21h18v-2H3v2zM3,13h18v-2H3v2zM7,7v2h10V7H7zM3,3v2h18V3H3z"/>
+        android:pathData="M 7 15 v 2 h 10 v -2 H 7 z M 3 21 h 18 v -2 H 3 v 2 z M 3 13 h 18 v -2 H 3 v 2 z M 7 7 v 2 h 10 V 7 H 7 z M 3 3 v 2 h 18 V 3 H 3 z"/>
 </vector>

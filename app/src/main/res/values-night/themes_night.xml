@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Night-mode overrides are handled programmatically via ThemeManager.
-         This file intentionally left minimal to avoid conflicting with our
-         runtime theme switching. -->
-</resources>

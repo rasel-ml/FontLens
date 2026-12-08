@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">FontLens</string>
     <string name="library">Library</string>
     <string name="favorites">Favorites</string>
@@ -14,18 +14,14 @@
     <string name="no_fonts">No fonts added yet.\nTap + to add fonts.</string>
     <string name="no_favorites">No favorites yet.\nStar a font to save it here.</string>
     <string name="tap_to_type">Tap here to type freely…</string>
-    <string name="default_sample">The quick brown fox jumps over the lazy dog 0123456789</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
-    <string name="back">Back</string>
-    <string name="font_size">Size: %dpx</string>
-    <string name="glyph_count">%,d glyphs</string>
     <string name="pref_glyph_show_all">Show All Unicode Glyphs</string>
+    <string name="pref_glyph_show_whitespace">Show whitespace glyphs</string>
+    <string name="pref_glyph_show_whitespace_summary">When off, hides spaces and invisible formatting characters, even if the font draws something for them</string>
+    <string name="pref_glyph_show_empty">Show empty glyphs</string>
+    <string name="pref_glyph_show_empty_summary">When off, hides glyphs that have no outline. Spaces and formatting characters are never treated as empty</string>
     <string name="pref_glyph_show_all_summary">When off, shows only glyphs supported by the font</string>
-    <string name="add_language">Add Language</string>
-    <string name="language_name_hint">Language (e.g. Bengali)</string>
-    <string name="sample_text_hint">Sample text for this language</string>
-    <string name="edit">Edit</string>
     <string name="delete">Delete</string>
     <string name="non_destructive_note">* Do not edit if you dont have proper rights.</string>
     <string name="yes">✓ Yes</string>
@@ -38,31 +34,259 @@
     <string name="extended_support">Extended Support</string>
     <string name="monospaced">Monospaced</string>
     <string name="num_glyphs">Glyphs</string>
+    <string name="empty_glyphs">Empty glyph</string>
+    <string name="whitespace_glyphs">Whitespace glyph</string>
     <string name="weight_class">Weight Class</string>
     <string name="units_per_em">Units per Em</string>
     <string name="italic_angle">Italic Angle</string>
     <string name="supported_chars">Supported Characters</string>
     <string name="font_tables">Tables</string>
-    <string name="priority_metadata_first">Metadata first, then user text</string>
-    <string name="priority_user_first">User text first, then metadata</string>
-    <string name="priority_always_user">Always use user text</string>
-    <string name="priority_always_meta">Always use metadata text</string>
-    <string name="sample_priority_title">Sample Text Priority</string>
-    <string name="default_lang_title">Default Preview Language</string>
-    <string name="lang_samples_title">Language Sample Texts</string>
-    <string name="glyph_settings_title">Glyph Keyboard</string>
     <!-- Preview screen tooltips -->
     <string name="tooltip_font_info">Font Info</string>
     <string name="tooltip_font_metadata">Font Metadata</string>
     <string name="tooltip_glyph_map">Glyph Map</string>
     <string name="tooltip_delete">Delete</string>
+    <string name="tooltip_close">Close</string>
+    <string name="tooltip_sample_text">Sample text</string>
+    <string name="sample_script">Script</string>
+    <string name="sample_language">Language</string>
+    <string name="sample_choose_script">Choose script</string>
+    <string name="sample_choose_language">Choose language</string>
     <string name="tooltip_favorite">Add to Favourites</string>
     <string name="tooltip_reset">Reset</string>
     <string name="tooltip_bold">Bold</string>
     <string name="tooltip_italic">Italic</string>
     <string name="tooltip_alignment">Alignment</string>
     <string name="tooltip_text_color">Text Color</string>
-    <string name="tooltip_bg_color">Background Color</string>
-    <string name="tooltip_bg_image">Background Image</string>
+    <string name="tooltip_background">Background</string>
     <string name="tooltip_capture">Capture</string>
+
+    <!-- Library / favorites list -->
+    <string name="folder_root">/ (root)</string>
+    <string name="chip_default">Default</string>
+    <string name="no_results">No fonts match your search.</string>
+    <string name="select_all">Select all</string>
+    <string name="unselect_all">Unselect all</string>
+    <string name="cd_search_mode">Toggle search mode</string>
+    <string name="selected_count" tools:ignore="PluralsCandidate">%1$d / %2$d selected</string>
+    <string name="selected_count_zero">0 selected</string>
+    <string name="cd_open_folders">Open folder list</string>
+    <string name="cd_sort">Sort</string>
+    <string name="cd_toggle_theme">Toggle light/dark theme</string>
+    <string name="cd_add_to_favorites">Add selected to favorites</string>
+    <string name="cd_remove_from_favorites">Remove selected from favorites</string>
+    <string name="toast_delete_failed">Nothing was deleted (cancelled or not permitted)</string>
+    <string name="scan_progress">Loading fonts… %1$d / %2$d</string>
+    <string name="scan_none">No font files found in %s</string>
+    <string name="scan_unreadable">Couldn\'t read %s</string>
+    <string name="folder_permission_failed">Couldn\'t keep access to that folder. Please pick it again.</string>
+    <string name="delete_n_message">Choose how to remove the selected fonts.</string>
+    <string name="delete_from_storage">Delete from storage</string>
+    <string name="remove_from_library">Remove from library</string>
+    <string name="cannot_be_undone">This cannot be undone.</string>
+    <string name="delete_dialog_message">What would you like to do with this font?</string>
+    <string name="perm_delete_title">Permanently delete</string>
+    <string name="perm_delete_message">Delete \"%s\" from your device?\n\nThis cannot be undone.</string>
+
+    <!-- Main activity / drawer -->
+    <string name="press_back_again">Press back again to exit</string>
+    <string name="remove_folder_title">Remove folder</string>
+    <string name="remove_folder_message">Remove \"%s\" and all its fonts from the library? Your files are not deleted.</string>
+    <string name="remove">Remove</string>
+    <string name="edit_sample_texts">Edit Sample Texts</string>
+    <string name="drawer_title">Font Folders</string>
+    <string name="drawer_empty">No folders added yet.\nTap + to add fonts.</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">APPEARANCE</string>
+    <string name="settings_display">GLYPH MAP</string>
+    <string name="settings_backup">BACKUP &amp; RESTORE</string>
+    <string name="settings_backup_title">Back up settings</string>
+    <string name="settings_backup_desc">Save settings and favorites to an XML file</string>
+    <string name="settings_restore_title">Restore from backup</string>
+    <string name="settings_restore_desc">Load settings and favorites from a backup file</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_failed">Backup failed: %s</string>
+    <string name="restore_invalid">Can\'t restore: %s</string>
+    <string name="restore_done">Restored settings and %1$d favorites (%2$d skipped, not in library)</string>
+    <string name="settings_dedicated_external">Dedicated Sample Text for External Fonts</string>
+    <string name="settings_dedicated_external_desc">Use your own text for fonts opened from other apps</string>
+    <string name="settings_dedicated_external_hint">Sample text for external fonts</string>
+    <string name="settings_sample_text">SAMPLE TEXT</string>
+    <string name="settings_language_detection">LANGUAGE DETECTION</string>
+    <string name="settings_folder_scanning">FOLDER SCANNING</string>
+    <string name="settings_about">ABOUT</string>
+    <string name="settings_theme_color">Theme Color</string>
+    <string name="settings_theme_color_desc">Choose an accent color for the app</string>
+    <string name="settings_theme_mode">Theme Mode</string>
+    <string name="settings_theme_mode_desc">System Default follows your device setting</string>
+    <string name="theme_system">System Default</string>
+    <string name="theme_day">Day Mode</string>
+    <string name="theme_night">Night Mode</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_red">Red</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_mono">Mono</string>
+    <string name="color_purple">Purple</string>
+    <string name="settings_builtin_sample">Use Embedded Sample Text</string>
+    <string name="settings_builtin_sample_on">ON: the font\'s embedded sample text is shown when available</string>
+    <string name="settings_builtin_sample_off">OFF: your own sample texts (by language priority) are used</string>
+    <string name="settings_edit_samples_desc">Edit texts and set language priority order</string>
+    <string name="settings_threshold_title">Language support threshold: %d%%</string>
+    <string name="settings_threshold_desc">How much of a script a font must cover before it is listed for it. Lower shows more languages; higher is stricter.</string>
+    <string name="settings_reanalyse">Re-analyse all fonts</string>
+    <string name="settings_reanalyse_desc">Applies the threshold to fonts already in your library.</string>
+    <string name="settings_reanalyse_started">Re-analysing your fonts…</string>
+    <string name="settings_recursive">Scan Subfolders Recursively</string>
+    <string name="settings_recursive_desc">When on, fonts inside subfolders are also loaded (applies from the next scan)</string>
+    <string name="settings_version">Version %s</string>
+
+    <!-- Preview -->
+    <string name="apply">Apply</string>
+    <string name="font_color">Font Color</string>
+    <string name="align_left">Align left</string>
+    <string name="align_center">Align center</string>
+    <string name="align_right">Align right</string>
+    <string name="align_justify">Justify</string>
+    <string name="not_supported_font">Not a supported font file (TTF, OTF and TTC only)</string>
+    <string name="font_load_failed">This font could not be loaded for preview</string>
+    <string name="image_load_failed">Could not load image</string>
+    <string name="capture_saved">Saved to Pictures/FontLens</string>
+    <string name="capture_failed">Save failed: %s</string>
+    <string name="capture_permission_denied">Storage permission is needed to save the image</string>
+
+    <!-- Metadata -->
+    <string name="meta_family">Family</string>
+    <string name="meta_subfamily">Subfamily</string>
+    <string name="meta_full_name">Full Name</string>
+    <string name="meta_version">Version</string>
+    <string name="meta_postscript">PostScript</string>
+    <string name="meta_manufacturer">Manufacturer</string>
+    <string name="meta_designer">Designer</string>
+    <string name="meta_description">Description</string>
+    <string name="meta_trademark">Trademark</string>
+    <string name="meta_license">License</string>
+    <string name="meta_license_url">License URL</string>
+    <string name="meta_vendor_url">Vendor URL</string>
+    <string name="meta_designer_url">Designer URL</string>
+    <string name="meta_sample_text">Sample Text</string>
+    <string name="meta_unknown">Other</string>
+    <string name="misc_section">MISCELLANEOUS</string>
+    <string name="misc_font_size">Font size</string>
+    <string name="misc_font_path">Font path</string>
+    <string name="misc_unknown">Unknown</string>
+    <string name="search_hint">Search…</string>
+    <string name="restore_default">Restore default</string>
+    <string name="meta_file_name">File Name</string>
+    <string name="meta_file_name_hint">Extension %s is kept</string>
+    <string name="meta_copied">Copied: %s</string>
+    <string name="meta_rename_failed">Couldn\'t rename file: %s</string>
+    <string name="meta_invalid_filename">Invalid file name</string>
+    <string name="meta_saved">Metadata saved</string>
+    <string name="meta_save_failed">Couldn\'t save: %s</string>
+
+    <!-- Glyph map -->
+    <string name="copied">Copied: %s</string>
+    <string name="glyph_loading">Loading…</string>
+    <string name="no_results_short">No results</string>
+    <string name="hidden_below">  Hidden below  </string>
+
+    <!-- Sort / dialogs / misc -->
+    <string name="sort_by">SORT BY</string>
+    <string name="sort_order">ORDER</string>
+    <string name="sort_field_name">Name</string>
+    <string name="sort_field_date">Date</string>
+    <string name="sort_field_folder">Folder</string>
+    <string name="sort_ascending">Ascending</string>
+    <string name="sort_descending">Descending</string>
+    <string name="cd_scroll_to_top">Scroll to top</string>
+    <string name="settings_library">LIBRARY</string>
+    <string name="pref_hide_add_button">Hide floating add button</string>
+    <string name="pref_hide_add_button_summary">Adds an Add Folder row to the Font Folders menu instead</string>
+    <string name="pref_hide_favorites">Hide favorites from library</string>
+    <string name="pref_hide_favorites_summary">Favorite fonts are listed only on the Favorites screen. Files are not touched</string>
+    <string name="delete_permanently">Delete Permanently</string>
+    <string name="edit_action">✎ Edit</string>
+    <string name="no_metadata">No metadata found in this font.</string>
+    <string name="sample_manager_hint">Long-press and drag to reorder. Order sets language priority throughout the app.</string>
+    <string name="cd_decrease_size">Decrease text size</string>
+    <string name="cd_increase_size">Increase text size</string>
+    <string name="cd_previous_page">Previous page</string>
+    <string name="cd_next_page">Next page</string>
+    <string name="cd_reload_folder">Rescan folder</string>
+    <string name="background">Background</string>
+    <string name="tab_solid">Solid</string>
+    <string name="tab_gradient">Gradient</string>
+    <string name="tab_texture">Texture</string>
+    <string name="grad_linear">Linear</string>
+    <string name="grad_horizontal">Horizontal</string>
+    <string name="grad_diagonal">Diagonal</string>
+    <string name="grad_radial">Radial</string>
+    <string name="grad_sweep">Sweep</string>
+    <string name="gradient_need_two">Select at least two colors</string>
+    <string name="gradient_hint">Tap colors in the order you want them</string>
+    <string name="add_custom_color">Custom color</string>
+    <string name="texture_custom_image">Choose your own image</string>
+    <string name="tooltip_variable_axes">Variable font axes</string>
+    <string name="variable_font">VARIABLE FONT</string>
+    <string name="variable_font_label">Variable font</string>
+    <string name="axes_count">Axes</string>
+    <string name="axis_range">min %1$s · default %2$s · max %3$s</string>
+    <string name="feat_section">OPENTYPE FEATURES</string>
+    <string name="feat_combining_marks">Combining marks</string>
+    <string name="feat_unencoded">Unencoded glyphs</string>
+    <string name="feat_substitution_tags">Substitution features</string>
+    <string name="feat_positioning_tags">Positioning features</string>
+    <string name="glyph_cat_unicode">Unicode</string>
+    <string name="glyph_cat_combining">Combining</string>
+    <string name="glyph_cat_ligatures">Ligatures</string>
+    <string name="glyph_cat_conjuncts">Conjuncts</string>
+    <string name="glyph_cat_alternates">Alternate Forms</string>
+    <string name="glyph_cat_swashes">Swashes</string>
+    <string name="glyph_cat_small_caps">Small Caps</string>
+    <string name="glyph_cat_contextual">Contextual Alternates</string>
+    <string name="glyph_cat_other">Other Forms</string>
+    <string name="cd_drag_handle">Drag to reorder</string>
+
+    <plurals name="toast_added_favorites">
+        <item quantity="one">%d font added to favorites</item>
+        <item quantity="other">%d fonts added to favorites</item>
+    </plurals>
+    <plurals name="toast_removed_favorites">
+        <item quantity="one">%d font removed from favorites</item>
+        <item quantity="other">%d fonts removed from favorites</item>
+    </plurals>
+    <plurals name="toast_removed">
+        <item quantity="one">%d font removed from library</item>
+        <item quantity="other">%d fonts removed from library</item>
+    </plurals>
+    <plurals name="toast_deleted_all">
+        <item quantity="one">%d file deleted</item>
+        <item quantity="other">%d files deleted</item>
+    </plurals>
+    <plurals name="toast_deleted_some">
+        <item quantity="one">Deleted %1$d of %2$d file</item>
+        <item quantity="other">Deleted %1$d of %2$d files</item>
+    </plurals>
+    <plurals name="scan_done">
+        <item quantity="one">%1$d new font added (%2$d found in %3$s)</item>
+        <item quantity="other">%1$d new fonts added (%2$d found in %3$s)</item>
+    </plurals>
+    <plurals name="scan_done_all">
+        <item quantity="one">%1$d new font added</item>
+        <item quantity="other">%1$d new fonts added</item>
+    </plurals>
+    <plurals name="delete_n_title">
+        <item quantity="one">Delete %d font?</item>
+        <item quantity="other">Delete %d fonts?</item>
+    </plurals>
+    <plurals name="perm_delete_n_title">
+        <item quantity="one">Permanently delete %d font?</item>
+        <item quantity="other">Permanently delete %d fonts?</item>
+    </plurals>
+    <plurals name="glyph_contextual_note">
+        <item quantity="one">%1$d contextual rule was found. Its result depends on the surrounding text, so it cannot be listed as separate glyphs.</item>
+        <item quantity="other">%1$d contextual rules were found. Their result depends on the surrounding text, so they cannot be listed as separate glyphs.</item>
+    </plurals>
 </resources>

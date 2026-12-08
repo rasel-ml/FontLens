@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_popup"
+    android:padding="12dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/sample_script"
+        android:textColor="?attr/accentColor"
+        android:textSize="12sp"
+        android:letterSpacing="0.12"
+        android:paddingStart="4dp"
+        android:paddingBottom="4dp" />
+
+    <TextView
+        android:id="@+id/field_script"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:gravity="center_vertical"
+        android:hint="@string/sample_choose_script"
+        android:textColorHint="?attr/textMuted"
+        android:textColor="?attr/textPrimary"
+        android:textSize="14sp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:drawableEnd="@drawable/ic_dropdown_arrow"
+        android:drawableTint="?attr/textMuted"
+        android:background="@drawable/bg_style_btn"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/sample_language"
+        android:textColor="?attr/accentColor"
+        android:textSize="12sp"
+        android:letterSpacing="0.12"
+        android:paddingStart="4dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="4dp" />
+
+    <TextView
+        android:id="@+id/field_language"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:gravity="center_vertical"
+        android:hint="@string/sample_choose_language"
+        android:textColorHint="?attr/textMuted"
+        android:textColor="?attr/textPrimary"
+        android:textSize="14sp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:drawableEnd="@drawable/ic_dropdown_arrow"
+        android:drawableTint="?attr/textMuted"
+        android:background="@drawable/bg_style_btn"
+        android:clickable="true"
+        android:focusable="true" />
+
+</LinearLayout>

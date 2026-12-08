@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FontLens tutorial</title>
+<meta name="description" content="How to add fonts, search, preview, inspect glyphs and edit metadata in FontLens.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="28" height="28">FontLens</a>
+<nav><a href="index.html">Home</a><a href="tutorial.html" aria-current=page>Tutorial</a><a href="faq.html">FAQ</a><a data-gh="" href="https://github.com">GitHub</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Tutorial</h1>
+<p>A quick tour of everything FontLens can do.</p>
+
+<h2>1. Add your fonts</h2>
+<ol class="steps">
+<li>On the Library screen, tap the floating <strong>+</strong> button and pick a folder that contains fonts.</li>
+<li>FontLens scans it (including sub-folders, which you can switch off in Settings) and lists every font it finds.</li>
+<li>Open the menu (☰) at the top left to see your saved folders. There you can refresh a folder or remove it.</li>
+</ol>
+<div class="note">FontLens rescans your folders when the app starts, and when you refresh a folder. It doesn't watch folders live, so refresh after adding new fonts.</div>
+
+<h2>2. Open a font from another app</h2>
+<p>Tap a font file in your file manager and choose FontLens. It opens straight in the preview. Fonts opened this way are not added to your library, and the ✕ button simply closes the preview. You can edit their metadata only if the other app gave FontLens write access to the file.</p>
+
+<h2>3. Search and filter</h2>
+<p>Type in the search box. Plain text matches font names. Commands are combined with <code>&amp;&amp;</code>, for example <code>sc:Bengali &amp;&amp; :var:</code>.</p>
+<div class="table-wrap"><table>
+<tr><th>Command</th><th>Meaning</th></tr>
+<tr><td><code>sc:Bengali</code></td><td>Fonts that support a script</td></tr>
+<tr><td><code>la:English</code></td><td>Fonts that support a language (name or ISO code)</td></tr>
+<tr><td><code>ty:Bold</code></td><td>Fonts with a style, such as Bold or Italic</td></tr>
+<tr><td><code>:var:</code></td><td>Variable fonts</td></tr>
+<tr><td><code>:ttf:</code> <code>:otf:</code> <code>:ttc:</code></td><td>TrueType, OpenType (CFF) and collections</td></tr>
+<tr><td><code>:dup:</code></td><td>Fonts that have a duplicate in your library</td></tr>
+<tr><td><code>:dup:exact</code></td><td>Only byte-identical duplicates</td></tr>
+</table></div>
+<p>Suggestions appear as you type. Duplicates show a small <em>IDENTICAL</em> or <em>SAME FONT</em> tag, and each set is listed together. The first <code>:dup:</code> search may take a moment while FontLens compares file contents.</p>
+
+<h2>4. Preview a font</h2>
+<ul>
+<li><strong>Top bar:</strong> Font Info, Metadata, Glyph Map, Sample Text, Favorite and Delete (or ✕).</li>
+<li><strong>Sample text:</strong> pick a script and language for a ready-made text, or type your own in the preview.</li>
+<li><strong>Bottom toolbar:</strong> variable axes, bold, italic and a font size slider. Drag the slider to see the size in a floating drop. Then set font colour, background, text alignment, reset and capture.</li>
+<li><strong>Backgrounds and colours:</strong> solid colours, multi-colour gradients, seamless textures, or your own image.</li>
+</ul>
+
+<h2>5. Glyph map</h2>
+<p>Shows every character in the font. Tap a glyph to copy the character, or long-press it to copy its Unicode value. Use the search box with the <em>Aa</em> / <em>Unicode</em> toggle to search by character or code point. In Settings you can choose whether to show empty glyphs and whitespace glyphs.</p>
+
+<h2>6. Font info and metadata</h2>
+<p><strong>Font Info</strong> shows supported scripts and languages, OpenType features, variable axes, and a Miscellaneous section with file size and path (tap the path to copy it).</p>
+<p><strong>Metadata</strong> lists the font's names and details. Tap a label to copy the tag name, or a value to copy the value. To edit, tap the edit button and save. The File Name field renames the actual file.</p>
+<div class="note">Editing rewrites the font file. FontLens checks the result and restores the original if anything goes wrong, and keeps a few backups in its private storage. Even so, keep copies of fonts you care about.</div>
+
+<h2>7. Settings, backup and restore</h2>
+<ul>
+<li><strong>Appearance:</strong> light, dark and colour themes.</li>
+<li><strong>Language detection:</strong> the coverage threshold (default 60%) decides how much of a script a font must cover to count as supporting it.</li>
+<li><strong>Sample text:</strong> edit and reorder the sample texts, and optionally use your own text for external fonts.</li>
+<li><strong>Backup &amp; Restore:</strong> save settings and favorites to an XML file anywhere you choose, and restore them later. Restore brings back favorites only for fonts that are in your library.</li>
+</ul>
+</div></main>
+<footer><div class="wrap">FontLens is free software under the <a data-gh="/blob/main/LICENSE" href="https://github.com">GPL</a>. Copyright &copy; 2026 Md. Rasel Molla.</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

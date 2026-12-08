@@ -5,66 +5,54 @@
     app:startDestination="@id/fontListFragment">
 
     <fragment android:id="@+id/fontListFragment"
-        android:name="com.fontlens.ui.list.FontListFragment"
+        android:name="app.mrm.fontlens.ui.list.FontListFragment"
         android:label="@string/library">
-        <action android:id="@+id/action_list_to_preview"
-            app:destination="@id/previewFragment"
-            app:popUpTo="@id/fontListFragment"
-            app:popUpToInclusive="false" />
+        <argument android:name="favorites" app:argType="boolean" android:defaultValue="false" />
     </fragment>
 
     <fragment android:id="@+id/favoritesFragment"
-        android:name="com.fontlens.ui.list.FavoritesFragment"
+        android:name="app.mrm.fontlens.ui.list.FontListFragment"
         android:label="@string/favorites">
-        <action android:id="@+id/action_fav_to_preview"
-            app:destination="@id/previewFragment"
-            app:popUpTo="@id/favoritesFragment"
-            app:popUpToInclusive="false" />
+        <argument android:name="favorites" app:argType="boolean" android:defaultValue="true" />
     </fragment>
 
     <fragment android:id="@+id/settingsFragment"
-        android:name="com.fontlens.ui.settings.SettingsFragment"
+        android:name="app.mrm.fontlens.ui.settings.SettingsFragment"
         android:label="@string/settings">
-        <action android:id="@+id/action_settings_to_sampleManager"
-            app:destination="@id/sampleManagerFragment" />
     </fragment>
 
     <fragment android:id="@+id/sampleManagerFragment"
-        android:name="com.fontlens.ui.settings.SampleManagerFragment"
-        android:label="Edit Sample Texts" />
+        android:name="app.mrm.fontlens.ui.settings.SampleManagerFragment"
+        android:label="@string/edit_sample_texts" />
 
     <fragment android:id="@+id/previewFragment"
-        android:name="com.fontlens.ui.preview.PreviewFragment"
+        android:name="app.mrm.fontlens.ui.preview.PreviewFragment"
         android:label="@string/preview">
         <argument android:name="fontId"            app:argType="string" />
         <argument android:name="tempMode"          app:argType="boolean" android:defaultValue="false" />
         <argument android:name="initialSampleText" app:argType="string"  android:defaultValue="" />
-        <action android:id="@+id/action_preview_to_glyph" app:destination="@id/glyphFragment" />
-        <action android:id="@+id/action_preview_to_meta"  app:destination="@id/metaFragment" />
-        <action android:id="@+id/action_preview_to_info"  app:destination="@id/fontInfoFragment" />
     </fragment>
 
     <fragment android:id="@+id/glyphFragment"
-        android:name="com.fontlens.ui.glyph.GlyphFragment"
+        android:name="app.mrm.fontlens.ui.glyph.GlyphFragment"
         android:label="@string/glyph_map">
         <argument android:name="fontId" app:argType="string" />
     </fragment>
 
     <fragment android:id="@+id/metaFragment"
-        android:name="com.fontlens.ui.meta.MetaFragment"
+        android:name="app.mrm.fontlens.ui.meta.MetaFragment"
         android:label="@string/metadata">
         <argument android:name="fontId" app:argType="string" />
-        <action android:id="@+id/action_meta_to_edit" app:destination="@id/metaEditFragment" />
     </fragment>
 
     <fragment android:id="@+id/metaEditFragment"
-        android:name="com.fontlens.ui.meta.MetaEditFragment"
+        android:name="app.mrm.fontlens.ui.meta.MetaEditFragment"
         android:label="@string/edit_metadata">
         <argument android:name="fontId" app:argType="string" />
     </fragment>
 
     <fragment android:id="@+id/fontInfoFragment"
-        android:name="com.fontlens.ui.info.FontInfoFragment"
+        android:name="app.mrm.fontlens.ui.info.FontInfoFragment"
         android:label="@string/font_info">
         <argument android:name="fontId" app:argType="string" />
     </fragment>

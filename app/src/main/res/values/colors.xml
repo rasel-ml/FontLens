@@ -4,22 +4,8 @@
 
     <!-- ── Semantic tokens (overridden at runtime via ThemeManager) ─────── -->
     <!-- Default = Green Light (set programmatically; these are fallbacks)  -->
-    <color name="bg_primary">#F4F6F4</color>
-    <color name="bg_surface">#FFFFFF</color>
-    <color name="bg_elevated">#EAEEEA</color>
-    <color name="bg_sidebar">#DDE5DD</color>
-    <color name="accent">#2E7D32</color>
-    <color name="accent_dim">#C8E6C9</color>
-    <color name="text_primary">#1B1B1B</color>
-    <color name="text_secondary">#4A4A4A</color>
-    <color name="text_muted">#888888</color>
-    <color name="divider">#D0D9D0</color>
-    <color name="border">#B8C8B8</color>
     <color name="success">#2E7D32</color>
     <color name="error_red">#C62828</color>
-    <color name="colorPrimary">#2E7D32</color>
-    <color name="colorPrimaryDark">#DDE5DD</color>
-    <color name="colorAccent">#2E7D32</color>
 
     <!-- ── GREEN palette ────────────────────────────────────────────────── -->
     <!-- Light -->
@@ -124,4 +110,56 @@
     <color name="yellow_dark_text_muted">#806830</color>
     <color name="yellow_dark_divider">#2A2000</color>
     <color name="yellow_dark_border">#3A2E00</color>
+
+    <!-- ── MONO palette ───────────────────────────────────────────────── -->
+    <!-- Light -->
+    <color name="mono_light_bg_primary">#F5F5F5</color>
+    <color name="mono_light_bg_surface">#FFFFFF</color>
+    <color name="mono_light_bg_elevated">#EBEBEB</color>
+    <color name="mono_light_bg_sidebar">#E0E0E0</color>
+    <color name="mono_light_accent">#424242</color>
+    <color name="mono_light_accent_dim">#EEEEEE</color>
+    <color name="mono_light_text_primary">#161616</color>
+    <color name="mono_light_text_secondary">#4A4A4A</color>
+    <color name="mono_light_text_muted">#8A8A8A</color>
+    <color name="mono_light_divider">#DCDCDC</color>
+    <color name="mono_light_border">#C8C8C8</color>
+    <!-- Dark -->
+    <color name="mono_dark_bg_primary">#121212</color>
+    <color name="mono_dark_bg_surface">#1A1A1A</color>
+    <color name="mono_dark_bg_elevated">#222222</color>
+    <color name="mono_dark_bg_sidebar">#0C0C0C</color>
+    <color name="mono_dark_accent">#E0E0E0</color>
+    <color name="mono_dark_accent_dim">#2A2A2A</color>
+    <color name="mono_dark_text_primary">#EDEDED</color>
+    <color name="mono_dark_text_secondary">#B0B0B0</color>
+    <color name="mono_dark_text_muted">#707070</color>
+    <color name="mono_dark_divider">#2A2A2A</color>
+    <color name="mono_dark_border">#3A3A3A</color>
+
+    <!-- ── PURPLE palette ───────────────────────────────────────────────── -->
+    <!-- Light -->
+    <color name="purple_light_bg_primary">#F7F3FA</color>
+    <color name="purple_light_bg_surface">#FFFFFF</color>
+    <color name="purple_light_bg_elevated">#EFE6F5</color>
+    <color name="purple_light_bg_sidebar">#E4D6EE</color>
+    <color name="purple_light_accent">#7B1FA2</color>
+    <color name="purple_light_accent_dim">#F3E5F5</color>
+    <color name="purple_light_text_primary">#1E1024</color>
+    <color name="purple_light_text_secondary">#58306A</color>
+    <color name="purple_light_text_muted">#9A78AA</color>
+    <color name="purple_light_divider">#DFCFE8</color>
+    <color name="purple_light_border">#CDB6DA</color>
+    <!-- Dark -->
+    <color name="purple_dark_bg_primary">#130B18</color>
+    <color name="purple_dark_bg_surface">#1B1122</color>
+    <color name="purple_dark_bg_elevated">#221729</color>
+    <color name="purple_dark_bg_sidebar">#0D0711</color>
+    <color name="purple_dark_accent">#BA68C8</color>
+    <color name="purple_dark_accent_dim">#2E1738</color>
+    <color name="purple_dark_text_primary">#F2E4F7</color>
+    <color name="purple_dark_text_secondary">#B99AC6</color>
+    <color name="purple_dark_text_muted">#7A5A88</color>
+    <color name="purple_dark_divider">#2A1A32</color>
+    <color name="purple_dark_border">#3A2646</color>
 </resources>

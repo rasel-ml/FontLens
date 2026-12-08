@@ -24,6 +24,7 @@
         <!-- Drag handle -->
         <ImageView
             android:id="@+id/iv_drag_handle"
+            android:contentDescription="@string/cd_drag_handle"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_drag_handle"
@@ -78,12 +79,12 @@
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:layout_marginStart="8dp"
-                    android:src="@drawable/ic_refresh"
+                    android:src="@drawable/ic_reset"
                     android:background="@drawable/bg_icon_btn"
                     android:backgroundTint="?attr/accentDim"
-                    app:tint="#FFFFFF"
+                    app:tint="?attr/accentColor"
                     android:padding="5dp"
-                    android:contentDescription="Restore default"
+                    android:contentDescription="@string/restore_default"
                     android:scaleType="fitCenter" />
 
             </LinearLayout>
@@ -97,7 +98,7 @@
                 android:textColor="?attr/textPrimary"
                 android:textSize="13sp"
                 android:padding="8dp"
-                android:inputType="text|textMultiLine"
+                android:inputType="text|textMultiLine|textNoSuggestions"
                 android:maxLines="3"
                 android:minLines="1" />
 

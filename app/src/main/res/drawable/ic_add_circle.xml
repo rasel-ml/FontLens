@@ -6,5 +6,5 @@
         android:strokeColor="#000"
         android:strokeWidth="2.5"
         android:strokeLineCap="round"
-        android:pathData="M32,4 A28,28 0 1,0 32,60 A28,28 0 1,0 32,4 Z M32,20 V44 M20,32 H44"/>
+        android:pathData="M 32 4 A 28 28 0 1 0 32 60 A 28 28 0 1 0 32 4 Z M 32 20 V 44 M 20 32 H 44"/>
 </vector>

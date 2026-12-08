@@ -5,16 +5,26 @@ on:
     branches: [ main ]
     paths:
       - 'app/**'
+      - '*.gradle'
+      - 'gradle/**'
+      - 'gradle.properties'
+      - '.github/workflows/fontlens_build.yml'
   pull_request:
     branches: [ main ]
     paths:
       - 'app/**'
+      - '*.gradle'
+      - 'gradle/**'
+      - 'gradle.properties'
+      - '.github/workflows/fontlens_build.yml'
   workflow_dispatch:
 
 jobs:
   build:
     name: Build APK
     runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.KEYSTORE != '' }}
 
     steps:
       - name: Checkout code
@@ -33,18 +43,29 @@ jobs:
         run: chmod +x gradlew
         
       - name: Decode keystore
+        if: ${{ env.HAS_KEYSTORE == 'true' }}
         run: |
           echo "${{ secrets.KEYSTORE }}" | base64 --decode > app/fontlens-release-key.jks
-    
-      - name: Create keystore properties
-        run: |
           echo "storeFile=fontlens-release-key.jks" > keystore.properties
-          echo "storePassword=${{ secrets.KEYPASS }}" >> keystore.properties
+          echo "storePassword=${{ secrets.STOREPASS }}" >> keystore.properties
           echo "keyAlias=${{ secrets.KEY }}" >> keystore.properties
           echo "keyPassword=${{ secrets.KEYPASS }}" >> keystore.properties
-          
-      # - name: Build debug APK
-        # run: ./gradlew assembleDebug --stacktrace
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Lint
+        run: ./gradlew lintDebug --stacktrace
+        continue-on-error: true
+        
+      - name: Upload Lint Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lint-report
+          path: app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+          if-no-files-found: warn
+            
       - name: Build release APK
         run: ./gradlew assembleRelease --stacktrace
         env:

@@ -15,25 +15,34 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:navigationIcon="@drawable/ic_back"
+        app:navigationIcon="@drawable/ic_back_nav"
         app:navigationIconTint="?attr/textSecondary"
         app:title=""
         app:titleTextColor="?attr/textPrimary">
 
-        <TextView
-            android:id="@+id/tv_font_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="?attr/textPrimary"
-            android:textSize="16sp"
-            android:fontFamily="serif"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:letterSpacing="0.04" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tv_font_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="?attr/textPrimary"
+                android:textSize="16sp"
+                android:fontFamily="serif"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:letterSpacing="0.04" />
+
+        </LinearLayout>
 
     </androidx.appcompat.widget.Toolbar>
 
-    <!-- ── Menu bar: info · meta · glyph · add · delete · favorite ── -->
+    <!-- ── Menu bar: info · meta · glyph map · sample text · favorite · delete/close ── -->
     <LinearLayout
         android:id="@+id/menu_bar"
         android:layout_width="0dp"
@@ -45,9 +54,9 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar">
 
-        <!-- Font Info -->
         <ImageView
             android:id="@+id/btn_info"
+            android:contentDescription="@string/tooltip_font_info"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -58,9 +67,9 @@
             android:focusable="true"
             android:background="?attr/selectableItemBackgroundBorderless" />
 
-        <!-- Metadata -->
         <ImageView
             android:id="@+id/btn_meta"
+            android:contentDescription="@string/tooltip_font_metadata"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -71,9 +80,9 @@
             android:focusable="true"
             android:background="?attr/selectableItemBackgroundBorderless" />
 
-        <!-- Glyph Map -->
         <ImageView
             android:id="@+id/btn_glyph"
+            android:contentDescription="@string/tooltip_glyph_map"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -84,80 +93,41 @@
             android:focusable="true"
             android:background="?attr/selectableItemBackgroundBorderless" />
 
-        <View
-            android:layout_width="1dp"
-            android:layout_height="24dp"
-            android:background="?attr/dividerColor"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp" />
-
-        <!-- Reset styles -->
         <ImageView
-            android:id="@+id/btn_reset"
+            android:id="@+id/btn_sample"
+            android:contentDescription="@string/tooltip_sample_text"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:padding="12dp"
-            android:src="@drawable/ic_refresh"
+            android:src="@drawable/ic_sample_text"
             app:tint="?attr/textMuted"
             android:clickable="true"
             android:focusable="true"
             android:background="?attr/selectableItemBackgroundBorderless" />
 
-        <!-- Capture to PNG -->
         <ImageView
-            android:id="@+id/btn_capture"
+            android:id="@+id/btn_favorite"
+            android:contentDescription="@string/tooltip_favorite"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:padding="12dp"
-            android:src="@drawable/ic_camera"
-            app:tint="?attr/textMuted"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackgroundBorderless" />
-
-        <!-- Add to Library (temp mode) -->
-        <TextView
-            android:id="@+id/btn_add_to_library"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="+ Add"
-            android:textSize="12sp"
-            android:textColor="?attr/colorOnPrimary"
-            android:background="@drawable/bg_accent_btn"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:visibility="gone" />
-
-        <!-- Delete -->
-        <ImageView
-            android:id="@+id/btn_delete"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:padding="12dp"
-            android:src="@drawable/ic_delete"
+            android:src="@drawable/ic_star_outline"
             app:tint="?attr/textMuted"
             android:clickable="true"
             android:focusable="true"
             android:visibility="gone"
             android:background="?attr/selectableItemBackgroundBorderless" />
 
-        <!-- Favorite -->
         <ImageView
-            android:id="@+id/btn_favorite"
+            android:id="@+id/btn_delete"
+            android:contentDescription="@string/tooltip_delete"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:padding="11dp"
-            android:src="@drawable/ic_star_outline"
+            android:padding="12dp"
+            android:src="@drawable/ic_delete"
             app:tint="?attr/textMuted"
             android:clickable="true"
             android:focusable="true"
@@ -178,6 +148,8 @@
     <!-- ── Background image layer (behind preview) ── -->
     <ImageView
         android:id="@+id/iv_bg_image"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:scaleType="centerCrop"
@@ -199,7 +171,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <EditText
+        <app.mrm.fontlens.ui.preview.GradientEditText
             android:id="@+id/et_preview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -211,8 +183,8 @@
             android:gravity="top|start"
             android:hint="@string/tap_to_type"
             android:textColorHint="?attr/textMuted"
-            android:inputType="textMultiLine|textCapSentences"
-            android:lineSpacingMultiplier="1.4" />
+            android:inputType="textMultiLine|textCapSentences|textNoSuggestions"
+            android:lineSpacingMultiplier="1.4" android:importantForAutofill="no" />
 
     </ScrollView>
 
@@ -229,73 +201,142 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <View
+            android:id="@+id/divider_panel_top"
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="?attr/dividerColor" />
 
-        <!-- Font size label centered above slider -->
-        <TextView
-            android:id="@+id/tv_size_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp"
-            android:text="32px"
-            android:textColor="?attr/textSecondary"
-            android:textSize="11sp"
-            android:letterSpacing="0.04" />
-
-        <!-- Slider row: − [seekbar] + -->
+        <!-- Row 1: [variable axes · bold · italic] ~35 %  |  [size − slider +] ~65 % -->
         <LinearLayout
+            android:id="@+id/row_main"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingTop="4dp"
+            android:paddingTop="12dp"
             android:paddingBottom="4dp">
 
-            <TextView
-                android:id="@+id/btn_size_minus"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:gravity="center"
-                android:text="−"
-                android:textSize="20sp"
-                android:textColor="?attr/textSecondary"
-                android:background="@drawable/bg_style_btn"
-                android:clickable="true"
-                android:focusable="true" />
-
-            <SeekBar
-                android:id="@+id/seekbar_size"
+            <LinearLayout
+                android:id="@+id/group_style"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:max="152"
-                android:progress="24"
-                android:progressTint="?attr/colorPrimary"
-                android:thumbTint="?attr/colorPrimary" />
+                android:layout_weight="35"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
-            <TextView
-                android:id="@+id/btn_size_plus"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:gravity="center"
-                android:text="+"
-                android:textSize="20sp"
-                android:textColor="?attr/textSecondary"
-                android:background="@drawable/bg_style_btn"
-                android:clickable="true"
-                android:focusable="true" />
+                <ImageView
+                    android:id="@+id/btn_vr"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_variable"
+                    android:contentDescription="@string/tooltip_variable_axes"
+                    app:tint="?attr/textMuted"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone"
+                    android:background="@drawable/bg_style_btn"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <ImageView
+                    android:id="@+id/btn_bold"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_bold"
+                    android:contentDescription="@string/tooltip_bold"
+                    app:tint="?attr/textMuted"
+                    android:scaleType="fitCenter"
+                    android:background="@drawable/bg_style_btn"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <ImageView
+                    android:id="@+id/btn_italic"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_italic"
+                    android:contentDescription="@string/tooltip_italic"
+                    app:tint="?attr/textMuted"
+                    android:scaleType="fitCenter"
+                    android:background="@drawable/bg_style_btn"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <!-- Group separator -->
+            <View
+                android:id="@+id/divider_group"
+                android:layout_width="1dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="?attr/dividerColor" />
+
+            <LinearLayout
+                android:id="@+id/group_size"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="65"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/btn_size_minus"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_minus"
+                    android:contentDescription="@string/cd_decrease_size"
+                    app:tint="?attr/textSecondary"
+                    android:scaleType="fitCenter"
+                    android:background="@drawable/bg_style_btn"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- The thumb (set in code) is a circle that shows the current size -->
+                <SeekBar
+                    android:id="@+id/seekbar_size"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="40dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:splitTrack="false"
+                    android:max="152"
+                    android:progress="24"
+                    android:progressTint="?attr/colorPrimary" />
+
+                <ImageView
+                    android:id="@+id/btn_size_plus"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_add"
+                    android:contentDescription="@string/cd_increase_size"
+                    app:tint="?attr/textSecondary"
+                    android:scaleType="fitCenter"
+                    android:background="@drawable/bg_style_btn"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
 
         </LinearLayout>
 
-        <!-- Style buttons row: Bold · Italic · Font color · BG color -->
+        <!-- Row 2: font colour · background · alignment · reset · capture -->
         <LinearLayout
+            android:id="@+id/row_actions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -303,56 +344,7 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:paddingTop="6dp"
-            android:paddingBottom="12dp"
-            android:weightSum="6">
-
-            <!-- Bold -->
-            <TextView
-                android:id="@+id/btn_bold"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
-                android:layout_weight="1"
-                android:layout_marginEnd="6dp"
-                android:gravity="center"
-                android:text="B"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="?attr/textMuted"
-                android:background="@drawable/bg_style_btn"
-                android:clickable="true"
-                android:focusable="true" />
-
-            <!-- Italic -->
-            <TextView
-                android:id="@+id/btn_italic"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
-                android:layout_weight="1"
-                android:layout_marginEnd="6dp"
-                android:gravity="center"
-                android:text="I"
-                android:textSize="16sp"
-                android:textStyle="italic"
-                android:fontFamily="serif"
-                android:textColor="?attr/textMuted"
-                android:background="@drawable/bg_style_btn"
-                android:clickable="true"
-                android:focusable="true" />
-
-            <!-- Align -->
-            <ImageView
-                android:id="@+id/btn_align"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
-                android:layout_weight="1"
-                android:layout_marginEnd="6dp"
-                android:padding="10dp"
-                android:src="@drawable/ic_format_align"
-                app:tint="?attr/textMuted"
-                android:background="@drawable/bg_style_btn"
-                android:clickable="true"
-                android:focusable="true"
-                android:scaleType="fitCenter" />
+            android:paddingBottom="12dp">
 
             <!-- Font color -->
             <FrameLayout
@@ -365,14 +357,13 @@
                 android:clickable="true"
                 android:focusable="true">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
                     android:layout_gravity="center"
-                    android:text="A"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="?attr/textPrimary" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_font_color"
+                    app:tint="?attr/textMuted" />
 
                 <View
                     android:id="@+id/font_color_indicator"
@@ -385,7 +376,7 @@
 
             <!-- Background color -->
             <FrameLayout
-                android:id="@+id/btn_bg_color"
+                android:id="@+id/btn_bg"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -394,14 +385,13 @@
                 android:clickable="true"
                 android:focusable="true">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
                     android:layout_gravity="center"
-                    android:text="A"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="?attr/textPrimary" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_background"
+                    app:tint="?attr/textMuted" />
 
                 <View
                     android:id="@+id/bg_color_indicator"
@@ -412,14 +402,45 @@
 
             </FrameLayout>
 
-            <!-- Background image -->
             <ImageView
-                android:id="@+id/btn_bg_image"
+                android:id="@+id/btn_align"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
+                android:layout_marginEnd="6dp"
                 android:padding="10dp"
-                android:src="@drawable/ic_image"
+                android:src="@drawable/ic_format_align"
+                android:contentDescription="@string/tooltip_alignment"
+                app:tint="?attr/textMuted"
+                android:background="@drawable/bg_style_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:scaleType="fitCenter" />
+
+            <ImageView
+                android:id="@+id/btn_reset"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:padding="10dp"
+                android:src="@drawable/ic_reset"
+                android:contentDescription="@string/tooltip_reset"
+                app:tint="?attr/textMuted"
+                android:background="@drawable/bg_style_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:scaleType="fitCenter" />
+
+            <ImageView
+                android:id="@+id/btn_capture"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="0dp"
+                android:padding="10dp"
+                android:src="@drawable/ic_camera"
+                android:contentDescription="@string/tooltip_capture"
                 app:tint="?attr/textMuted"
                 android:background="@drawable/bg_style_btn"
                 android:clickable="true"
@@ -429,5 +450,16 @@
         </LinearLayout>
 
     </LinearLayout>
+
+    <!-- Waterdrop shown above the slider thumb while dragging (positioned in code) -->
+    <app.mrm.fontlens.ui.preview.DropView
+        android:id="@+id/drop_size"
+        android:layout_width="56dp"
+        android:layout_height="68dp"
+        android:elevation="16dp"
+        android:visibility="gone"
+        android:importantForAccessibility="no"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

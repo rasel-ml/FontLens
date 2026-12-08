@@ -25,14 +25,14 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
-            <TextView
+            <ImageView
                 android:id="@+id/btn_hamburger"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:gravity="center"
-                android:text="☰"
-                android:textSize="20sp"
-                android:textColor="?attr/textSecondary"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="13dp"
+                android:contentDescription="@string/cd_open_folders"
+                android:src="@drawable/ic_hamburger"
+                app:tint="?attr/textSecondary"
                 android:clickable="true"
                 android:focusable="true"
                 android:background="?attr/selectableItemBackgroundBorderless" />
@@ -64,8 +64,9 @@
 
             <ImageView
                 android:id="@+id/btn_sort"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:contentDescription="@string/cd_sort"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="4dp"
                 android:padding="9dp"
                 android:src="@drawable/ic_sort"
@@ -76,8 +77,9 @@
 
             <ImageView
                 android:id="@+id/btn_theme"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:contentDescription="@string/cd_toggle_theme"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:padding="9dp"
                 android:src="@drawable/ic_sun"
                 app:tint="@color/ic_tint_secondary"
@@ -96,14 +98,14 @@
             android:gravity="center_vertical"
             android:visibility="gone">
 
-            <TextView
+            <ImageView
                 android:id="@+id/btn_cancel_selection"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:text="✕"
-                android:textSize="16sp"
-                android:textColor="?attr/accentColor"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="8dp"
+                android:contentDescription="@string/cancel"
+                android:src="@drawable/ic_close"
+                app:tint="@color/ic_tint_secondary"
                 android:clickable="true"
                 android:focusable="true"
                 android:background="?attr/selectableItemBackgroundBorderless" />
@@ -116,24 +118,25 @@
                 android:layout_marginStart="8dp"
                 android:textColor="?attr/textPrimary"
                 android:textSize="15sp"
-                android:text="0 selected" />
+                android:text="@string/selected_count_zero" />
 
-            <TextView
+            <ImageView
                 android:id="@+id/btn_select_all"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="All"
-                android:textColor="?attr/accentColor"
-                android:textSize="13sp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:padding="8dp"
+                android:contentDescription="@string/select_all"
+                android:src="@drawable/ic_select_all"
+                app:tint="@color/ic_tint_secondary"
                 android:clickable="true"
                 android:focusable="true"
                 android:background="?attr/selectableItemBackgroundBorderless" />
 
             <ImageView
                 android:id="@+id/btn_sel_favorite"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:contentDescription="@string/cd_add_to_favorites"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:padding="8dp"
                 android:src="@drawable/ic_star_outline"
                 app:tint="@color/ic_tint_secondary"
@@ -143,8 +146,9 @@
 
             <ImageView
                 android:id="@+id/btn_sel_delete"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:contentDescription="@string/delete"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:padding="8dp"
                 android:src="@drawable/ic_delete"
                 app:tint="@color/ic_delete_tint"
@@ -177,7 +181,10 @@
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/et_search"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
             android:background="@null"
             android:hint="@string/search_fonts"
             android:imeOptions="actionSearch"
@@ -201,6 +208,7 @@
 
         <ImageView
             android:id="@+id/iv_empty_icon"
+            android:contentDescription="@string/add_fonts"
             android:layout_width="80dp"
             android:layout_height="80dp"
             android:src="@drawable/ic_add_circle"
@@ -233,6 +241,58 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/search_layout" />
+
+    <!-- Scan progress (overlays the top of the list) -->
+    <LinearLayout
+        android:id="@+id/layout_scan"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="?attr/bgSidebar"
+        android:elevation="4dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/search_layout">
+
+        <TextView
+            android:id="@+id/tv_scan_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="middle"
+            android:maxLines="1"
+            android:textColor="?attr/textMuted"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            android:id="@+id/progress_scan"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:progressTint="?attr/accentColor" />
+    </LinearLayout>
+
+    <!-- Scroll to top: centred exactly above the "+" button (which stays in the layout, invisible, on Favorites) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:backgroundTint="?attr/bgElevated"
+        android:contentDescription="@string/cd_scroll_to_top"
+        android:src="@drawable/ic_arrow_up"
+        android:visibility="gone"
+        app:fabSize="mini"
+        app:tint="?attr/accentColor"
+        app:elevation="4dp"
+        app:layout_constraintBottom_toTopOf="@id/fab_add"
+        app:layout_constraintEnd_toEndOf="@id/fab_add"
+        app:layout_constraintStart_toStartOf="@id/fab_add" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add"

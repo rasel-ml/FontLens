@@ -34,8 +34,8 @@
                 android:layout_weight="1"
                 android:textColor="?attr/textPrimary"
                 android:textSize="15sp"
-                android:maxLines="1"
-                android:ellipsize="marquee" />
+                android:singleLine="true"
+                android:ellipsize="end" />
 
             <!-- Font type badge — wrap_content, sits before the name -->
             <TextView
@@ -57,19 +57,13 @@
                 android:clickable="false"
                 android:focusable="false" />
 
-            <!-- tv_font_sub: kept for binding compat only -->
-            <TextView
-                android:id="@+id/tv_font_sub"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone" />
-
             <!-- Favorite -->
             <ImageView
                 android:id="@+id/btn_favorite"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:padding="7dp"
+                android:contentDescription="@string/tooltip_favorite"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="9dp"
                 android:layout_marginStart="6dp"
                 android:layout_marginEnd="6dp"
                 android:src="@drawable/ic_star_outline"
@@ -80,9 +74,10 @@
             <!-- Delete -->
             <ImageView
                 android:id="@+id/btn_remove"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:padding="7dp"
+                android:contentDescription="@string/delete"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="9dp"
                 android:src="@drawable/ic_delete"
                 android:scaleType="fitCenter"
                 android:clickable="true"
@@ -135,20 +130,6 @@
             android:layout_marginTop="10dp">
 
             <TextView
-                android:id="@+id/btn_cycle_script"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:gravity="center"
-                android:text="↻"
-                android:textSize="16sp"
-                android:textColor="?attr/colorPrimary"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                android:visibility="gone"
-                android:layout_marginEnd="6dp" />
-
-            <TextView
                 android:id="@+id/tv_preview_large"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -160,12 +141,6 @@
                 android:lineSpacingMultiplier="1.2" />
 
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/tv_preview_small"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone" />
 
     </LinearLayout>
 

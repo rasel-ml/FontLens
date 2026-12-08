@@ -236,32 +236,112 @@
         <item name="borderColor">@color/yellow_dark_border</item>
     </style>
 
+    <!-- Mono and Purple themes -->
+    <style name="Theme.FontLens.Mono.Light" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/mono_light_accent</item>
+        <item name="colorPrimaryVariant">@color/mono_light_accent_dim</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/mono_light_accent</item>
+        <item name="colorSurface">@color/mono_light_bg_surface</item>
+        <item name="colorOnSurface">@color/mono_light_text_primary</item>
+        <item name="android:colorBackground">@color/mono_light_bg_primary</item>
+        <item name="android:windowBackground">@color/mono_light_bg_primary</item>
+        <item name="android:statusBarColor">@color/mono_light_bg_sidebar</item>
+        <item name="android:navigationBarColor">@color/mono_light_bg_sidebar</item>
+        <item name="android:textColorPrimary">@color/mono_light_text_primary</item>
+        <item name="android:textColorSecondary">@color/mono_light_text_secondary</item>
+        <item name="bgPrimary">@color/mono_light_bg_primary</item>
+        <item name="bgSurface">@color/mono_light_bg_surface</item>
+        <item name="bgElevated">@color/mono_light_bg_elevated</item>
+        <item name="bgSidebar">@color/mono_light_bg_sidebar</item>
+        <item name="accentColor">@color/mono_light_accent</item>
+        <item name="accentDim">@color/mono_light_accent_dim</item>
+        <item name="textPrimary">@color/mono_light_text_primary</item>
+        <item name="textSecondary">@color/mono_light_text_secondary</item>
+        <item name="textMuted">@color/mono_light_text_muted</item>
+        <item name="dividerColor">@color/mono_light_divider</item>
+        <item name="borderColor">@color/mono_light_border</item>
+    </style>
+
+    <style name="Theme.FontLens.Mono.Dark" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/mono_dark_accent</item>
+        <item name="colorPrimaryVariant">@color/mono_dark_accent_dim</item>
+        <item name="colorOnPrimary">@color/mono_dark_bg_primary</item>
+        <item name="colorSecondary">@color/mono_dark_accent</item>
+        <item name="colorSurface">@color/mono_dark_bg_surface</item>
+        <item name="colorOnSurface">@color/mono_dark_text_primary</item>
+        <item name="android:colorBackground">@color/mono_dark_bg_primary</item>
+        <item name="android:windowBackground">@color/mono_dark_bg_primary</item>
+        <item name="android:statusBarColor">@color/mono_dark_bg_sidebar</item>
+        <item name="android:navigationBarColor">@color/mono_dark_bg_sidebar</item>
+        <item name="android:textColorPrimary">@color/mono_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/mono_dark_text_secondary</item>
+        <item name="bgPrimary">@color/mono_dark_bg_primary</item>
+        <item name="bgSurface">@color/mono_dark_bg_surface</item>
+        <item name="bgElevated">@color/mono_dark_bg_elevated</item>
+        <item name="bgSidebar">@color/mono_dark_bg_sidebar</item>
+        <item name="accentColor">@color/mono_dark_accent</item>
+        <item name="accentDim">@color/mono_dark_accent_dim</item>
+        <item name="textPrimary">@color/mono_dark_text_primary</item>
+        <item name="textSecondary">@color/mono_dark_text_secondary</item>
+        <item name="textMuted">@color/mono_dark_text_muted</item>
+        <item name="dividerColor">@color/mono_dark_divider</item>
+        <item name="borderColor">@color/mono_dark_border</item>
+    </style>
+
+    <style name="Theme.FontLens.Purple.Light" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/purple_light_accent</item>
+        <item name="colorPrimaryVariant">@color/purple_light_accent_dim</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/purple_light_accent</item>
+        <item name="colorSurface">@color/purple_light_bg_surface</item>
+        <item name="colorOnSurface">@color/purple_light_text_primary</item>
+        <item name="android:colorBackground">@color/purple_light_bg_primary</item>
+        <item name="android:windowBackground">@color/purple_light_bg_primary</item>
+        <item name="android:statusBarColor">@color/purple_light_bg_sidebar</item>
+        <item name="android:navigationBarColor">@color/purple_light_bg_sidebar</item>
+        <item name="android:textColorPrimary">@color/purple_light_text_primary</item>
+        <item name="android:textColorSecondary">@color/purple_light_text_secondary</item>
+        <item name="bgPrimary">@color/purple_light_bg_primary</item>
+        <item name="bgSurface">@color/purple_light_bg_surface</item>
+        <item name="bgElevated">@color/purple_light_bg_elevated</item>
+        <item name="bgSidebar">@color/purple_light_bg_sidebar</item>
+        <item name="accentColor">@color/purple_light_accent</item>
+        <item name="accentDim">@color/purple_light_accent_dim</item>
+        <item name="textPrimary">@color/purple_light_text_primary</item>
+        <item name="textSecondary">@color/purple_light_text_secondary</item>
+        <item name="textMuted">@color/purple_light_text_muted</item>
+        <item name="dividerColor">@color/purple_light_divider</item>
+        <item name="borderColor">@color/purple_light_border</item>
+    </style>
+
+    <style name="Theme.FontLens.Purple.Dark" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/purple_dark_accent</item>
+        <item name="colorPrimaryVariant">@color/purple_dark_accent_dim</item>
+        <item name="colorOnPrimary">@color/purple_dark_bg_primary</item>
+        <item name="colorSecondary">@color/purple_dark_accent</item>
+        <item name="colorSurface">@color/purple_dark_bg_surface</item>
+        <item name="colorOnSurface">@color/purple_dark_text_primary</item>
+        <item name="android:colorBackground">@color/purple_dark_bg_primary</item>
+        <item name="android:windowBackground">@color/purple_dark_bg_primary</item>
+        <item name="android:statusBarColor">@color/purple_dark_bg_sidebar</item>
+        <item name="android:navigationBarColor">@color/purple_dark_bg_sidebar</item>
+        <item name="android:textColorPrimary">@color/purple_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/purple_dark_text_secondary</item>
+        <item name="bgPrimary">@color/purple_dark_bg_primary</item>
+        <item name="bgSurface">@color/purple_dark_bg_surface</item>
+        <item name="bgElevated">@color/purple_dark_bg_elevated</item>
+        <item name="bgSidebar">@color/purple_dark_bg_sidebar</item>
+        <item name="accentColor">@color/purple_dark_accent</item>
+        <item name="accentDim">@color/purple_dark_accent_dim</item>
+        <item name="textPrimary">@color/purple_dark_text_primary</item>
+        <item name="textSecondary">@color/purple_dark_text_secondary</item>
+        <item name="textMuted">@color/purple_dark_text_muted</item>
+        <item name="dividerColor">@color/purple_dark_divider</item>
+        <item name="borderColor">@color/purple_dark_border</item>
+    </style>
+
     <!-- ════════════════════════════════════════════════════════════════════
          Shared styles
     ════════════════════════════════════════════════════════════════════ -->
-    <style name="Theme.FontLens.BottomSheet" parent="Theme.MaterialComponents.BottomSheetDialog">
-        <item name="android:colorBackground">?attr/bgSurface</item>
-    </style>
-
-    <style name="AccentButton" parent="Widget.MaterialComponents.Button">
-        <item name="android:backgroundTint">?attr/colorPrimary</item>
-        <item name="android:textColor">?attr/colorOnPrimary</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.08</item>
-    </style>
-
-    <style name="OutlineButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
-        <item name="strokeColor">?attr/colorOnSurface</item>
-        <item name="android:textColor">?attr/colorOnSurface</item>
-    </style>
-
-    <style name="Theme.FontLens.Dialog" parent="Theme.MaterialComponents.Dialog.Alert">
-        <item name="colorPrimary">?attr/colorPrimary</item>
-        <item name="colorOnSurface">?attr/colorOnSurface</item>
-        <item name="android:colorBackground">?attr/bgSurface</item>
-        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
-        <item name="buttonBarPositiveButtonStyle">@style/AccentButton</item>
-        <item name="buttonBarNegativeButtonStyle">@style/OutlineButton</item>
-    </style>
-
 </resources>

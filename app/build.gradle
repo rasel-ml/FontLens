@@ -1,8 +1,6 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
-    id 'org.jetbrains.kotlin.kapt'
-    id 'androidx.navigation.safeargs.kotlin'
 }
 
 import java.util.Properties
@@ -10,18 +8,20 @@ import java.io.FileInputStream
 
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file("keystore.properties")
-
-if (keystorePropertiesFile.exists()) {
+// Release signing is optional: without keystore.properties (local clones, fork PRs)
+// the build still works and release falls back to the debug key.
+def hasReleaseKeystore = keystorePropertiesFile.exists()
+if (hasReleaseKeystore) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
 
 android {
-    namespace 'com.fontlens'
+    namespace 'app.mrm.fontlens'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.fontlens"
+        applicationId "app.mrm.fontlens"
         minSdk 26
         targetSdk 34
         versionCode 1
@@ -29,19 +29,23 @@ android {
     }
     
     signingConfigs {
-        release {
-            storeFile file(keystoreProperties['storeFile'])
-            storePassword keystoreProperties['storePassword']
-            keyAlias keystoreProperties['keyAlias']
-            keyPassword keystoreProperties['keyPassword']
+        if (hasReleaseKeystore) {
+            release {
+                storeFile rootProject.file(keystoreProperties['storeFile']).exists() ?
+                        rootProject.file(keystoreProperties['storeFile']) :
+                        file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
         }
     }
-    
+
     buildTypes {
         release {
-            minifyEnabled false
-            shrinkResources false
-            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            signingConfig hasReleaseKeystore ? signingConfigs.release : signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -51,13 +55,25 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
+    // F-Droid / IzzyOnDroid: no Google dependency-info signing blob, so builds are reproducible
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    // APK file name: FontLens-v<versionName>.apk (debug builds get a -debug suffix)
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            def suffix = variant.buildType.name == 'release' ? '' : "-${variant.buildType.name}"
+            outputFileName = "FontLens-v${variant.versionName}${suffix}.apk"
+        }
+    }
+
     kotlinOptions { jvmTarget = '17' }
     buildFeatures { viewBinding true }
 
-    packaging {
-        resources {
-            excludes += 'META-INF/DEPENDENCIES'
-        }
+    testOptions {
+        unitTests.returnDefaultValues = true
     }
 }
 
@@ -68,13 +84,14 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.recyclerview:recyclerview:1.3.2'
     implementation 'androidx.fragment:fragment-ktx:1.6.2'
+    implementation 'androidx.activity:activity-ktx:1.8.2'
     implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
-    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
     implementation 'androidx.navigation:navigation-fragment-ktx:2.7.6'
     implementation 'androidx.navigation:navigation-ui-ktx:2.7.6'
     implementation 'androidx.drawerlayout:drawerlayout:1.2.0'
     implementation 'com.google.code.gson:gson:2.10.1'
-    implementation 'androidx.documentfile:documentfile:1.0.1'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
-    implementation 'org.apache.pdfbox:fontbox:3.0.7'
+
+    testImplementation 'junit:junit:4.13.2'
 }

@@ -17,7 +17,8 @@
         android:textSize="11sp"
         android:letterSpacing="0.06"
         android:textAllCaps="true"
-        android:paddingTop="2dp" />
+        android:paddingTop="2dp"
+        android:background="?attr/selectableItemBackground" />
 
     <TextView
         android:id="@+id/tv_value"
@@ -27,6 +28,7 @@
         android:layout_marginStart="12dp"
         android:textColor="?attr/textPrimary"
         android:textSize="14sp"
-        android:lineSpacingMultiplier="1.4" />
+        android:lineSpacingMultiplier="1.4"
+        android:background="?attr/selectableItemBackground" />
 
 </LinearLayout>

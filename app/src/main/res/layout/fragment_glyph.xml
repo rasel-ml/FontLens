@@ -18,9 +18,9 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:navigationIcon="@drawable/ic_back"
+        app:navigationIcon="@drawable/ic_back_nav"
         app:navigationIconTint="?attr/textSecondary"
-        app:title="Glyph Map"
+        app:title="@string/glyph_map"
         app:titleTextColor="?attr/textPrimary">
 
         <!-- Total glyph count badge — after title -->
@@ -51,10 +51,10 @@
             <!-- Search EditText with right padding to make room for toggle btn -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_search"
-                android:layout_width="160dp"
+                android:layout_width="112dp"
                 android:layout_height="34dp"
                 android:background="@drawable/bg_search_small"
-                android:hint="Search…"
+                android:hint="@string/search_hint"
                 android:textColorHint="?attr/textMuted"
                 android:textColor="?attr/textPrimary"
                 android:textSize="13sp"
@@ -65,16 +65,19 @@
                 android:singleLine="true" />
 
             <!-- Single toggle button — "Aa" (char) or "UN" (unicode), inside the search box on right -->
-            <TextView
+            <ImageView
                 android:id="@+id/btn_search_toggle"
                 android:layout_width="36dp"
                 android:layout_height="26dp"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginEnd="4dp"
-                android:gravity="center"
-                android:text="Aa"
-                android:textSize="11sp"
-                android:textStyle="bold"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_letter_aa"
+                android:contentDescription="@string/cd_search_mode"
                 android:clickable="true"
                 android:focusable="true" />
 
@@ -93,6 +96,28 @@
         </FrameLayout>
     </androidx.appcompat.widget.Toolbar>
 
+    <!-- ══ CHARACTER CATEGORIES (Unicode, Combining, Ligatures, Conjuncts, …) — filled by code ═════ -->
+    <HorizontalScrollView
+        android:id="@+id/category_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="?attr/bgSidebar"
+        android:scrollbars="none"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <LinearLayout
+            android:id="@+id/category_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp" />
+    </HorizontalScrollView>
+
     <!-- ══ SCRIPT HEADER BAR ═══════════════════════════════════════════════
          [← prev script (dim)] | [current script + count] | [next script (dim) →]
          Tapping prev/next slides to that script.
@@ -105,7 +130,7 @@
         android:background="?attr/bgSidebar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar">
+        app:layout_constraintTop_toBottomOf="@id/category_bar">
 
         <!-- Three-column nav row — equal weights so current is always centered -->
         <LinearLayout
@@ -219,14 +244,15 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <TextView
+        <ImageView
             android:id="@+id/btn_prev"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:gravity="center"
-            android:text="‹"
-            android:textSize="22sp"
-            android:textColor="?attr/textSecondary"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arrow_left"
+            android:contentDescription="@string/cd_previous_page"
+            app:tint="?attr/textSecondary"
             android:background="@drawable/bg_style_btn"
             android:clickable="true"
             android:focusable="true" />
@@ -241,14 +267,15 @@
             android:textSize="13sp"
             android:text="1 / 1" />
 
-        <TextView
+        <ImageView
             android:id="@+id/btn_next"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:gravity="center"
-            android:text="›"
-            android:textSize="22sp"
-            android:textColor="?attr/textSecondary"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arrow_right"
+            android:contentDescription="@string/cd_next_page"
+            app:tint="?attr/textSecondary"
             android:background="@drawable/bg_style_btn"
             android:clickable="true"
             android:focusable="true" />
